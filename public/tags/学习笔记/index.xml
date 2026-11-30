@@ -6,8 +6,111 @@
     <description>Recent content in 学习笔记 on Coyilla的技术随想录</description>
     <generator>Hugo</generator>
     <language>zh-cn</language>
-    <lastBuildDate>Thu, 15 Oct 2026 13:41:41 +0800</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 18:20:19 +0800</lastBuildDate>
     <atom:link href="http://localhost:1313/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Deepagents-in-action task4笔记</title>
+      <link>http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task4/</link>
+      <pubDate>Mon, 30 Nov 2026 18:20:19 +0800</pubDate>
+      <guid>http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task4/</guid>
+      <description>&lt;h1 id=&#34;课程资源&#34;&gt;课程资源&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;课程链接：&lt;/strong&gt;
+&lt;a href=&#34;https://datawhalechina.github.io/deepagents-in-action/chapters/ch04-task-planning/&#34;&gt;https://datawhalechina.github.io/deepagents-in-action/chapters/ch04-task-planning/&lt;/a&gt;
+这章的主要内容是任务规划与分解，让agent插接复杂任务。
+&lt;strong&gt;b站视频：&lt;/strong&gt;
+&lt;a href=&#34;https://www.bilibili.com/video/BV1mkdwBoEDf/?vd_source=d56107846eb42ec63f2c0661c9818246&#34;&gt;https://www.bilibili.com/video/BV1mkdwBoEDf/?vd_source=d56107846eb42ec63f2c0661c9818246&lt;/a&gt;
+&lt;strong&gt;配套实验：&lt;/strong&gt;
+&lt;a href=&#34;https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb&#34;&gt;https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id=&#34;课程笔记&#34;&gt;课程笔记&lt;/h1&gt;
+&lt;p&gt;如何启用任务规划
+在create_deep_agent时，在middleware传入中间件&lt;code&gt;TodoListMiddleware()&lt;/code&gt;。&lt;code&gt;TodoListMiddleware&lt;/code&gt; 会同时注入 &lt;code&gt;write_todos&lt;/code&gt; 工具、&lt;code&gt;todos&lt;/code&gt; 状态和规划提示词。&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;write_todos&lt;/code&gt; 工具：创建和管理任务清单。&lt;/p&gt;
+&lt;p&gt;任务的数据结构：&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;{
+    &amp;#34;content&amp;#34;: &amp;#34;搜索 LangGraph 官方文档，整理核心架构和 API 设计&amp;#34;,  # 任务内容
+    &amp;#34;status&amp;#34;: &amp;#34;pending&amp;#34;  # 状态
+}
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;三种状态: pending，in_progress，completed&lt;/p&gt;
+&lt;p&gt;LangChain 中间件&lt;img alt=&#34;file-20261126185454249.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261126185454249.png&#34;&gt;&lt;/p&gt;
+&lt;h1 id=&#34;代码实战让-agent-规划并执行研究任务&#34;&gt;代码实战：让 Agent 规划并执行研究任务&lt;/h1&gt;
+&lt;p&gt;本地代码：
+&lt;a href=&#34;https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep04_todolist.ipynb&#34;&gt;https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep04_todolist.ipynb&lt;/a&gt;
+代码执行结果：
+&lt;img alt=&#34;file-20261126194118946.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261126194118946.png&#34;&gt;
+smith上的(内容很多，就不一一截图了)
+&lt;img alt=&#34;file-20261126195151288.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261126195151288.png&#34;&gt;&lt;/p&gt;
+&lt;h1 id=&#34;课程实验&#34;&gt;课程实验&lt;/h1&gt;
+&lt;p&gt;课程实验部分教程：
+&lt;a href=&#34;https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb&#34;&gt;https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb&lt;/a&gt;
+这部分就要跟着完整的实验教程来了，在ubuntu中下载课程代码：&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;git clone https://github.com/datawhalechina/deepagents-in-action.git
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;所有的notebook部分在deepagents-in-action/notebooks下，本次实验时进行ch04的实验。
+要先根据notebooks/README.md来配置环境。&lt;/p&gt;
+&lt;p&gt;记得配置好内核：notebooks/.venv/bin/python
+记得配置好.env，可以参考.env.example来配置&lt;/p&gt;
+&lt;h2 id=&#34;1先准备规划能力&#34;&gt;1.先准备规划能力&lt;/h2&gt;
+&lt;p&gt;这部分代码核心目的是验证：给 Agent 挂载 &lt;code&gt;TodoListMiddleware&lt;/code&gt;（待办清单中间件）后，是否成功为其注入了“任务规划”所需的底层工具和状态存储结构。
+（1）构建对照组 plain_agent（未启用规划）
+（2）构建实验组 planning_agent（启用规划）
+（3）函数has_todo_support的作用是:
+检查工具注册表里有没有注册名为 &lt;code&gt;&amp;quot;write_todos&amp;quot;&lt;/code&gt; 的工具；查看 Agent 最终输出的状态 Schema（数据结构定义）里，有没有声明 &lt;code&gt;&amp;quot;todos&amp;quot;&lt;/code&gt; 这个字段。&lt;/p&gt;
+&lt;h2 id=&#34;2一个完整任务&#34;&gt;2.一个完整任务&lt;/h2&gt;
+&lt;p&gt;这个实验是这样的：
+让 AI 去调研三个框架（Deep Agents、Claude Agent SDK、Codex SDK），写一份比较报告。
+然后加个变化：先只让它比两项，等它交完初稿，你再加一项新要求。看它会不会发现&amp;quot;我原来那份不够了&amp;quot;，然后补查、改清单、重新交。&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Deepagents-in-action task3笔记</title>
+      <link>http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task3_notes/</link>
+      <pubDate>Wed, 25 Nov 2026 17:18:18 +0800</pubDate>
+      <guid>http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task3_notes/</guid>
+      <description>&lt;h1 id=&#34;前言&#34;&gt;前言&lt;/h1&gt;
+&lt;p&gt;课程内容：
+&lt;a href=&#34;https://datawhalechina.github.io/deepagents-in-action/chapters/ch03-virtual-filesystem/&#34;&gt;https://datawhalechina.github.io/deepagents-in-action/chapters/ch03-virtual-filesystem/&lt;/a&gt;
+这一章的内容很理论。
+另外还看了官方的实验内容：
+&lt;a href=&#34;https://github.com/agentseek-ai/agentseek-templates/tree/main/templates/deepagents/content-builder&#34;&gt;https://github.com/agentseek-ai/agentseek-templates/tree/main/templates/deepagents/content-builder&lt;/a&gt;
+但是好像内容有点多。&lt;/p&gt;
+&lt;p&gt;这一章的个人实验项目代码：
+&lt;a href=&#34;https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep03_virtualfilesystem.ipynb&#34;&gt;https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep03_virtualfilesystem.ipynb&lt;/a&gt;&lt;/p&gt;
+&lt;h1 id=&#34;实验部分&#34;&gt;实验部分&lt;/h1&gt;
+&lt;h2 id=&#34;step1体验agent-自带文件柜-write_file--read_file--grep&#34;&gt;step1：体验Agent 自带文件柜 （write_file / read_file / grep）&lt;/h2&gt;
+&lt;p&gt;默认创建 create_deep_agent() 时，它自带了 7 个文件工具（ls, read_file, write_file, edit_file, glob, grep, execute），且默认使用 StateBackend（存在内存的 Graph State 里）。&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;import os
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from deepagents import create_deep_agent
+
+load_dotenv()
+
+# 这里以 DeepSeek 为例，你也可以换成你平时用的模型
+model = ChatOpenAI(
+    model=&amp;#34;deepseek-chat&amp;#34;,
+    api_key=os.getenv(&amp;#34;DEEPSEEK_API_KEY&amp;#34;),
+    base_url=&amp;#34;https://api.deepseek.com&amp;#34;,
+)
+
+# 不传 backend 参数，默认就是 StateBackend
+agent = create_deep_agent(model=model)
+
+prompt = &amp;#34;&amp;#34;&amp;#34;
+请依次完成以下三个操作：
+1. 使用 write_file 在虚拟目录下创建一个 `/notes/architecture.md`，写入关于“多Agent系统状态隔离与因果图一致性”的三点设计原则。
+2. 使用 grep 在 `/notes` 目录下搜索包含“状态”二字的内容。
+3. 使用 read_file 读取 `/notes/architecture.md` 的完整内容并总结给我。
+&amp;#34;&amp;#34;&amp;#34;
+
+res = agent.invoke({&amp;#34;messages&amp;#34;: [(&amp;#34;user&amp;#34;, prompt)]})
+print(res[&amp;#34;messages&amp;#34;][-1].content)
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;执行结果：
+&lt;img alt=&#34;file-20261125162315567.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261125162315567.png&#34;&gt;
+完整过程
+&lt;img alt=&#34;file-20261125163604718.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261125163604718.png&#34;&gt;
+&lt;img alt=&#34;file-20261125163623868.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261125163623868.png&#34;&gt;
+&lt;img alt=&#34;file-20261125163642985.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261125163642985.png&#34;&gt;
+工具调用具体过程：
+&lt;img alt=&#34;file-20261125163720170.png&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/file-20261125163720170.png&#34;&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>【CANN训练营】Ascend C算子开发基础知识碎碎念</title>
       <link>http://localhost:1313/posts/tech/2026_10_cann_ascend_c_basic_note/</link>

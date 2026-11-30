@@ -128,6 +128,48 @@
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Deepagents-in-action task4笔记
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>课程资源 课程链接： https://datawhalechina.github.io/deepagents-in-action/chapters/ch04-task-planning/ 这章的主要内容是任务规划与分解，让agent插接复杂任务。 b站视频： https://www.bilibili.com/video/BV1mkdwBoEDf/?vd_source=d56107846eb42ec63f2c0661c9818246 配套实验： https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb
+课程笔记 如何启用任务规划 在create_deep_agent时，在middleware传入中间件TodoListMiddleware()。TodoListMiddleware 会同时注入 write_todos 工具、todos 状态和规划提示词。
+write_todos 工具：创建和管理任务清单。
+任务的数据结构：
+{&#34;content&#34;: &#34;搜索 LangGraph 官方文档，整理核心架构和 API 设计&#34;, # 任务内容&#34;status&#34;: &#34;pending&#34; # 状态} 三种状态: pending，in_progress，completed
+LangChain 中间件
+代码实战：让 Agent 规划并执行研究任务 本地代码： https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep04_todolist.ipynb 代码执行结果： smith上的(内容很多，就不一一截图了) 课程实验 课程实验部分教程： https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb 这部分就要跟着完整的实验教程来了，在ubuntu中下载课程代码：
+git clone https://github.com/datawhalechina/deepagents-in-action.git 所有的notebook部分在deepagents-in-action/notebooks下，本次实验时进行ch04的实验。 要先根据notebooks/README.md来配置环境。
+记得配置好内核：notebooks/.venv/bin/python 记得配置好.env，可以参考.env.example来配置
+1.先准备规划能力 这部分代码核心目的是验证：给 Agent 挂载 TodoListMiddleware（待办清单中间件）后，是否成功为其注入了“任务规划”所需的底层工具和状态存储结构。 （1）构建对照组 plain_agent（未启用规划） （2）构建实验组 planning_agent（启用规划） （3）函数has_todo_support的作用是: 检查工具注册表里有没有注册名为 &#34;write_todos&#34; 的工具；查看 Agent 最终输出的状态 Schema（数据结构定义）里，有没有声明 &#34;todos&#34; 这个字段。
+2.一个完整任务 这个实验是这样的： 让 AI 去调研三个框架（Deep Agents、Claude Agent SDK、Codex SDK），写一份比较报告。 然后加个变化：先只让它比两项，等它交完初稿，你再加一项新要求。看它会不会发现&#34;我原来那份不够了&#34;，然后补查、改清单、重新交。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-30T18:20:19+08:00'>November 30, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to Deepagents-in-action task4笔记" href="http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task4/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Deepagents-in-action task3笔记
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>前言 课程内容： https://datawhalechina.github.io/deepagents-in-action/chapters/ch03-virtual-filesystem/ 这一章的内容很理论。 另外还看了官方的实验内容： https://github.com/agentseek-ai/agentseek-templates/tree/main/templates/deepagents/content-builder 但是好像内容有点多。
+这一章的个人实验项目代码： https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep03_virtualfilesystem.ipynb
+实验部分 step1：体验Agent 自带文件柜 （write_file / read_file / grep） 默认创建 create_deep_agent() 时，它自带了 7 个文件工具（ls, read_file, write_file, edit_file, glob, grep, execute），且默认使用 StateBackend（存在内存的 Graph State 里）。
+import osfrom dotenv import load_dotenvfrom langchain_openai import ChatOpenAIfrom deepagents import create_deep_agentload_dotenv()# 这里以 DeepSeek 为例，你也可以换成你平时用的模型model = ChatOpenAI(model=&#34;deepseek-chat&#34;,api_key=os.getenv(&#34;DEEPSEEK_API_KEY&#34;),base_url=&#34;https://api.deepseek.com&#34;,)# 不传 backend 参数，默认就是 StateBackendagent = create_deep_agent(model=model)prompt = &#34;&#34;&#34;请依次完成以下三个操作：1. 使用 write_file 在虚拟目录下创建一个 `/notes/architecture.md`，写入关于“多Agent系统状态隔离与因果图一致性”的三点设计原则。2. 使用 grep 在 `/notes` 目录下搜索包含“状态”二字的内容。3. 使用 read_file 读取 `/notes/architecture.md` 的完整内容并总结给我。&#34;&#34;&#34;res = agent.invoke({&#34;messages&#34;: [(&#34;user&#34;, prompt)]})print(res[&#34;messages&#34;][-1].content) 执行结果： 完整过程 工具调用具体过程： ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-25T17:18:18+08:00'>November 25, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to Deepagents-in-action task3笔记" href="http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task3_notes/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Deepagents-in-action task1笔记
     </h2>
   </header>
@@ -308,50 +350,6 @@ CPU vs NPU：算力差距有多大 16*16矩阵：
 
 <span title='2026-10-15T09:21:09+08:00'>October 15, 2026</span>&nbsp;·&nbsp;<span>8 min</span></footer>
   <a class="entry-link" aria-label="post link to GitHub Copilot 使用指南" href="http://localhost:1313/posts/tech/2026_10_how_to_use_copilot/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">个人博客搭建记录
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>开始 这篇文章记录一下我搭建博客时踩过的坑…
-1. 为什么选 Hugo和PaperMod 主题 因为我想要一个轻量级、快速、易于部署的博客系统。Hugo 是一个静态网站生成器，它可以将 Markdown 文件转换为 HTML 页面，生成的页面可以直接部署到 GitHub Pages 上，非常适合个人博客。
-PaperMod 是一个简洁、现代的 Hugo 主题，支持暗黑模式、响应式设计、代码高亮等功能，非常适合技术博客。它的配置也比较简单。
-2. 部署到 GitHub Pages 我选择将博客部署到 GitHub Pages，这样可以免费托管我的博客，并且可以通过 GitHub Actions 实现自动部署。每次我提交新的文章，GitHub Actions 会自动构建并部署我的博客，非常方便。
-3. 遇到的问题 文件图片的链接到底能不能用中文？ 有时候图片文件名中有中文时，图片就无法加载。但是很多截图、微信图片文件，图片文件名都会有中文。这个就很麻烦。
-但是有时候这个问题又不会出现，很奇怪。
-4. 搭建记录 2026-10-14 开始搭建 这一天，我闲着无聊，开始写CANN训练营的技术文章。既然文章都写好了，就萌生了一个想法：为什么不自己搭建一个博客，把这些文章都放上去呢？于是，我开始了我的博客搭建之旅。
-这个想法已经在我脑海里盘旋了很久，2026年10月，终于开始了。
-主要完成任务：
-搭建博客基础雏形，采用Hogo&#43;PaperMod，完成带主页&#43;目录的博客，成功部署到github上并准备好了域名 发表4篇文章作为试水 添加了bing的站点，现在bing上已经可以搜到博客了 发现别人的博客好好看…我也想要…慢慢做吧 起了个好听的名字：Coyilla的技术随想录 在想一些不那么技术的事：把binggo之争放上来 附一张最初的博客，希望以后能坚持更新，改头换面 2026-10-15 发现用markdown做有关图片的插入操作太麻烦了，需要事先将图片复制到文件夹下，再写图片文件地址。所有加了一个插件：Paste image。终于可以在md中自由插入图片了。
-加了categories和tags
-2026-10-15 更改了post文件夹下文件的管理方式，改成这样：
-content/posts/ ├── tech/ │ ├── 2026-10-hugo-blog-setup.md │ └── 2026-10-git-commands.md ├── growth/ │ └── 2026-10-learning-method.md └── weekly/ └── 2026-10-weekly.md 2026-11-18 几乎一个月过去了。看起来我好像没有更新，但是实际上我在使用obsidian来建立自己的工作流，笔记仓库里积累了很多内容，一点点改，一点点做插件，来更新文章。 今天就是使用enveloppe插件来联动两个仓库。可惜的是，这个插件的设置我一直搞不明白，于是只能退而求其次，重新改仓库的结构。看起来好傻啊。但是也总算是有起色了不是吗
-</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-10-14T23:05:01+08:00'>October 14, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
-  <a class="entry-link" aria-label="post link to 个人博客搭建记录" href="http://localhost:1313/posts/tech/2026_10_record_of_build_myself_blog/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">【CANN训练营】Qwen3-8B 推理优化实践笔记（2~3）
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>1 简介 见【CANN训练营】Qwen3-8B 推理优化实践食用指南
-2 Baseline跑通 notebook地址：gitcode.com/cann/cann-learning-hub/tutorials/llm_inference/qwen3_8b/02_baseline_inference.ipynb
-2.1 环境与工作区准备 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 import json import os import subprocess import sys from pathlib import Path print(&#39;[环境准备] 开始&#39;, flush=True) os.environ.setdefault(&#39;QWEN3_8B_DOWNLOAD_BACKEND&#39;, &#39;modelscope&#39;) os.environ[&#39;TOKENIZERS_PARALLELISM&#39;] = &#39;false&#39; os.environ.setdefault(&#39;ASCEND_RT_VISIBLE_DEVICES&#39;, &#39;0&#39;) def locate_repo_root(): repo_roots = [] for env_name in (&#39;GITCODE_REPO_ROOT&#39;, &#39;CANN_LEARNING_HUB_ROOT&#39;, &#39;REPO_ROOT&#39;): if os.environ.get(env_name): repo_roots.append(Path(os.environ[env_name])) try: cwd = Path.cwd() lineage = [cwd, *cwd.parents] repo_roots.extend(lineage) repo_roots.extend(base / &#39;cann-learning-hub&#39; for base in lineage) for base in lineage: try: repo_roots.extend(base.glob(&#39;*/cann-learning-hub&#39;)) except OSError: pass except FileNotFoundError: pass repo_roots.append(Path(&#39;/opt/atomgit/cann-learning-hub&#39;)) seen = set() for repo_root in repo_roots: key = str(repo_root) if key in seen: continue seen.add(key) if (repo_root / &#39;tutorials/llm_inference/qwen3_8b/src&#39;).exists(): return repo_root raise FileNotFoundError(&#39;Cannot locate cann-learning-hub repository root. Open this notebook inside cann-learning-hub or set CANN_LEARNING_HUB_ROOT to the repository root.&#39;) REPO_ROOT = locate_repo_root() os.chdir(REPO_ROOT) TUTORIAL_DIR = REPO_ROOT / &#39;tutorials&#39; / &#39;llm_inference&#39; / &#39;qwen3_8b&#39; SRC_DIR = TUTORIAL_DIR / &#39;src&#39; SOURCE_DIR = REPO_ROOT / &#39;Sources&#39; / &#39;model_inference_optimization&#39; / &#39;qwen3_8b&#39; SOURCE_DIR.mkdir(parents=True, exist_ok=True) if str(SRC_DIR) not in sys.path: sys.path.insert(0, str(SRC_DIR)) from inference_scripts.environment_check import find_unmet_requirements, read_pinned_requirements if not os.environ.get(&#39;ASCEND_TOOLKIT_HOME&#39;): raise EnvironmentError(&#39;ASCEND_TOOLKIT_HOME is not set. Please activate the CANN environment before running this notebook.&#39;) cann_script = Path(os.environ[&#39;ASCEND_TOOLKIT_HOME&#39;]) / &#39;set_env.sh&#39; env_cmd = f&#39;source {cann_script} &amp;&amp; env&#39; env = subprocess.check_output(f&#34;bash -lc &#39;{env_cmd}&#39;&#34;, shell=True, text=True, cwd=REPO_ROOT) for line in env.splitlines(): if &#39;=&#39; in line: os.environ.__setitem__(*line.split(&#39;=&#39;, 1)) REQUIREMENTS_FILE = TUTORIAL_DIR / &#39;requirements.txt&#39; pinned_requirements = read_pinned_requirements(REQUIREMENTS_FILE) unmet_requirements = find_unmet_requirements(pinned_requirements) if unmet_requirements: print(&#39;[依赖检查] 以下依赖缺失或版本不匹配：&#39;) for name, actual, expected in unmet_requirements: print(f&#39; - {name}: 当前={actual or &#34;未安装&#34;}, 要求={expected}&#39;) requirements_to_install = [f&#39;{name}=={expected}&#39; for name, _, expected in unmet_requirements] subprocess.run( [ sys.executable, &#39;-m&#39;, &#39;pip&#39;, &#39;install&#39;, &#39;-i&#39;, &#39;https://pypi.tuna.tsinghua.edu.cn/simple&#39;, &#39;--extra-index-url&#39;, &#39;https://download.pytorch.org/whl/cpu&#39;, &#39;--trusted-host&#39;, &#39;pypi.tuna.tsinghua.edu.cn&#39;, *requirements_to_install, ], check=True, ) remaining = find_unmet_requirements(pinned_requirements) if remaining: details = &#39;, &#39;.join(f&#39;{name}: {actual or &#34;未安装&#34;} != {expected}&#39; for name, actual, expected in remaining) raise RuntimeError(f&#39;依赖安装后仍不满足统一版本：{details}&#39;) print(&#39;[依赖检查] 安装完成，统一环境已满足&#39;) else: print(&#39;[依赖检查] 所有依赖版本均满足，跳过安装&#39;) RECIPE_ROOT = SRC_DIR / &#39;inference_scripts&#39; / &#39;recipe_qwen3_8b&#39; RECIPE_CONFIG_DIR = RECIPE_ROOT / &#39;models&#39; / &#39;qwen&#39; / &#39;config&#39; BASELINE_YAML_TEMPLATE = RECIPE_CONFIG_DIR / &#39;qwen3_8b_1tp.yaml&#39; PROFILE_YAML_TEMPLATE = RECIPE_CONFIG_DIR / &#39;qwen3_8b_1tp_profile.yaml&#39; OPTIMIZED_YAML_TEMPLATE = RECIPE_CONFIG_DIR / &#39;qwen3_8b_1tp_add_rmsnorm.yaml&#39; INFER_SH = RECIPE_ROOT / &#39;executor&#39; / &#39;scripts&#39; / &#39;infer.sh&#39; MODEL_ID = os.environ.get(&#39;QWEN3_8B_MODEL_PATH&#39;) or &#39;Qwen/Qwen3-8B&#39; MODEL_SOURCE_HINT = &#39;local_path&#39; if os.environ.get(&#39;QWEN3_8B_MODEL_PATH&#39;) else os.environ[&#39;QWEN3_8B_DOWNLOAD_BACKEND&#39;] print(&#39;仓库目录 =&#39;, REPO_ROOT) print(&#39;教程目录 =&#39;, TUTORIAL_DIR) print(&#39;运行目录 =&#39;, SOURCE_DIR) print(&#39;recipes 目录 =&#39;, RECIPE_ROOT) print(&#39;YAML 目录 =&#39;, RECIPE_CONFIG_DIR) print(&#39;推理入口 =&#39;, INFER_SH) print(&#39;可见 NPU =&#39;, os.environ.get(&#39;ASCEND_RT_VISIBLE_DEVICES&#39;)) print(&#39;[环境准备] 完成&#39;, flush=True) 这段代码是整个教程的环境准备阶段，核心目标是：把当前 Notebook 进程配置成“可以在昇腾 NPU 上跑 Qwen3-8B 推理”的完整环境。
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-10-14T22:38:38+08:00'>October 14, 2026</span>&nbsp;·&nbsp;<span>9 min</span></footer>
-  <a class="entry-link" aria-label="post link to 【CANN训练营】Qwen3-8B 推理优化实践笔记（2~3）" href="http://localhost:1313/posts/tech/2026_10_cann_qwen3_8b_2_3/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">

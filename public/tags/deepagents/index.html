@@ -128,6 +128,48 @@
 
 <article class="post-entry tag-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Deepagents-in-action task4笔记
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>课程资源 课程链接： https://datawhalechina.github.io/deepagents-in-action/chapters/ch04-task-planning/ 这章的主要内容是任务规划与分解，让agent插接复杂任务。 b站视频： https://www.bilibili.com/video/BV1mkdwBoEDf/?vd_source=d56107846eb42ec63f2c0661c9818246 配套实验： https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb
+课程笔记 如何启用任务规划 在create_deep_agent时，在middleware传入中间件TodoListMiddleware()。TodoListMiddleware 会同时注入 write_todos 工具、todos 状态和规划提示词。
+write_todos 工具：创建和管理任务清单。
+任务的数据结构：
+{&#34;content&#34;: &#34;搜索 LangGraph 官方文档，整理核心架构和 API 设计&#34;, # 任务内容&#34;status&#34;: &#34;pending&#34; # 状态} 三种状态: pending，in_progress，completed
+LangChain 中间件
+代码实战：让 Agent 规划并执行研究任务 本地代码： https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep04_todolist.ipynb 代码执行结果： smith上的(内容很多，就不一一截图了) 课程实验 课程实验部分教程： https://github.com/datawhalechina/deepagents-in-action/blob/main/notebooks/ch04/01-task-planning.ipynb 这部分就要跟着完整的实验教程来了，在ubuntu中下载课程代码：
+git clone https://github.com/datawhalechina/deepagents-in-action.git 所有的notebook部分在deepagents-in-action/notebooks下，本次实验时进行ch04的实验。 要先根据notebooks/README.md来配置环境。
+记得配置好内核：notebooks/.venv/bin/python 记得配置好.env，可以参考.env.example来配置
+1.先准备规划能力 这部分代码核心目的是验证：给 Agent 挂载 TodoListMiddleware（待办清单中间件）后，是否成功为其注入了“任务规划”所需的底层工具和状态存储结构。 （1）构建对照组 plain_agent（未启用规划） （2）构建实验组 planning_agent（启用规划） （3）函数has_todo_support的作用是: 检查工具注册表里有没有注册名为 &#34;write_todos&#34; 的工具；查看 Agent 最终输出的状态 Schema（数据结构定义）里，有没有声明 &#34;todos&#34; 这个字段。
+2.一个完整任务 这个实验是这样的： 让 AI 去调研三个框架（Deep Agents、Claude Agent SDK、Codex SDK），写一份比较报告。 然后加个变化：先只让它比两项，等它交完初稿，你再加一项新要求。看它会不会发现&#34;我原来那份不够了&#34;，然后补查、改清单、重新交。
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-30T18:20:19+08:00'>November 30, 2026</span>&nbsp;·&nbsp;<span>1 min</span></footer>
+  <a class="entry-link" aria-label="post link to Deepagents-in-action task4笔记" href="http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task4/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Deepagents-in-action task3笔记
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>前言 课程内容： https://datawhalechina.github.io/deepagents-in-action/chapters/ch03-virtual-filesystem/ 这一章的内容很理论。 另外还看了官方的实验内容： https://github.com/agentseek-ai/agentseek-templates/tree/main/templates/deepagents/content-builder 但是好像内容有点多。
+这一章的个人实验项目代码： https://github.com/Coyilla/deepagents-in-action-course/blob/master/ep03_virtualfilesystem.ipynb
+实验部分 step1：体验Agent 自带文件柜 （write_file / read_file / grep） 默认创建 create_deep_agent() 时，它自带了 7 个文件工具（ls, read_file, write_file, edit_file, glob, grep, execute），且默认使用 StateBackend（存在内存的 Graph State 里）。
+import osfrom dotenv import load_dotenvfrom langchain_openai import ChatOpenAIfrom deepagents import create_deep_agentload_dotenv()# 这里以 DeepSeek 为例，你也可以换成你平时用的模型model = ChatOpenAI(model=&#34;deepseek-chat&#34;,api_key=os.getenv(&#34;DEEPSEEK_API_KEY&#34;),base_url=&#34;https://api.deepseek.com&#34;,)# 不传 backend 参数，默认就是 StateBackendagent = create_deep_agent(model=model)prompt = &#34;&#34;&#34;请依次完成以下三个操作：1. 使用 write_file 在虚拟目录下创建一个 `/notes/architecture.md`，写入关于“多Agent系统状态隔离与因果图一致性”的三点设计原则。2. 使用 grep 在 `/notes` 目录下搜索包含“状态”二字的内容。3. 使用 read_file 读取 `/notes/architecture.md` 的完整内容并总结给我。&#34;&#34;&#34;res = agent.invoke({&#34;messages&#34;: [(&#34;user&#34;, prompt)]})print(res[&#34;messages&#34;][-1].content) 执行结果： 完整过程 工具调用具体过程： ...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-11-25T17:18:18+08:00'>November 25, 2026</span>&nbsp;·&nbsp;<span>2 min</span></footer>
+  <a class="entry-link" aria-label="post link to Deepagents-in-action task3笔记" href="http://localhost:1313/posts/tech/2026_11_deepagents_in_action_task3_notes/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Deepagents-in-action task2笔记
     </h2>
   </header>
