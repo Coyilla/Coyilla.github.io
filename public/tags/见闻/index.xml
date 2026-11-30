@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>见闻 on Coyilla的技术随想录</title>
+    <link>http://localhost:1313/tags/%E8%A7%81%E9%97%BB/</link>
+    <description>Recent content in 见闻 on Coyilla的技术随想录</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 30 Nov 2026 18:48:30 +0800</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/%E8%A7%81%E9%97%BB/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2026-11-14中国开源年会</title>
+      <link>http://localhost:1313/posts/growth/2026_11_coscon26/</link>
+      <pubDate>Mon, 30 Nov 2026 18:48:30 +0800</pubDate>
+      <guid>http://localhost:1313/posts/growth/2026_11_coscon26/</guid>
+      <description>&lt;h1 id=&#34;上午出发前&#34;&gt;上午·出发前&lt;/h1&gt;
+&lt;p&gt;昨天报的名，今天就出发了。
+早上离寝时纠结了好一会儿要不要带电脑，我是这样问ai的:
+参加中国开源论坛要不要带电脑（游戏本）。虽然我可以用平板远程连接电脑，但我总是感觉不带电脑坐立难安，带电脑又嫌电脑太重。
+对啊，现在就是感觉没有电脑就无法工作，无法工作就感觉自己在倒退，就算是参加开源论坛这样的学习场景，我感觉没有电脑就是在白白混日子。
+晚上还有datawhale的11 月共学营，我可不想和老妈一样，报一门落一门。
+问题还是在于没有建立起PC+移动端的工作流，每次转到线下、没有电脑就像工作全部都断开了。要把移动端——不管是手机还是平板——上的工作转到电脑上就很麻烦——毕竟电脑才是我整体工作和备份的地方。
+就是，很焦虑。如果电脑在身边就会感觉好点，就算是假学习假工作，至少也能有点心里安慰。&lt;/p&gt;
+&lt;p&gt;主会场照片墙https://m.alltuu.com/album/9438b26596fddd5cb1de08bd8d6fbced/?from=qrCode&amp;amp;menu=live&lt;/p&gt;
+&lt;h1 id=&#34;下午分会场讲座前&#34;&gt;下午·分会场讲座前&lt;/h1&gt;
+&lt;p&gt;现在是下午，在分会场开始之前。后面有两个人在咕咕ai，听着我好焦虑。到现在就是感觉世界变化如此之快，每个人都抓住了时代浪潮的风帆，只有我被甩在岸上。&lt;/p&gt;
+&lt;h1 id=&#34;ai时代开源新人才分论坛&#34;&gt;ai时代开源新人才分论坛&lt;/h1&gt;
+&lt;p&gt;这次分会场的照片墙
+&lt;a href=&#34;https://m.alltuu.com/album/9dd42c9ac830d7e6afe1eaf5f788e1f5/?from=appmessage&amp;amp;menu=hot&#34;&gt;https://m.alltuu.com/album/9dd42c9ac830d7e6afe1eaf5f788e1f5/?from=appmessage&amp;amp;menu=hot&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;开源生态育人新范式&#34;&gt;开源生态育人新范式&lt;/h2&gt;
+&lt;p&gt;这位老教授先痛批了国内（大学）的教育模式，提出说还是开源社区的学习好啊。
+把围墙拆了，把标准立起来。
+果然，这个还是更适合老师领导来听。我一个学生整体思考这些教育模式有什么用。
+&lt;img alt=&#34;IMG_20261114_142304.jpg&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/IMG_20261114_142304.jpg&#34;&gt;
+我是L几呢？
+主题就是让每个人都在ai时代建立自己的一人能力——一个没有围墙的学校。&lt;/p&gt;
+&lt;h2 id=&#34;your-own-personal-agent&#34;&gt;your own personal agent&lt;/h2&gt;
+&lt;p&gt;恐怖如斯，ds的第一个员工？
+这个老板信息 .&lt;a href=&#34;https://mp.weixin.qq.com/s/I7J06EWUexgGFo5r2nz_vw?start=4&amp;amp;end=209&amp;amp;scene=7&#34;&gt;张博&lt;/a&gt;
+scaling law 越大越强。
+densing law
+&lt;img alt=&#34;IMG_20261114_143329.jpg&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/IMG_20261114_143329.jpg&#34;&gt;
+算力被每个人掌握吗，。
+linger
+model+harness协同设计
+&lt;img alt=&#34;IMG_20261114_143929.jpg&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/IMG_20261114_143929.jpg&#34;&gt;
+personal agent
+哇他的这个设想真好。&lt;/p&gt;
+&lt;h2 id=&#34;从demo到交付-fde如何打通ai走近产业链的落地&#34;&gt;从demo到交付 fde如何打通ai走近产业链的落地&lt;/h2&gt;
+&lt;p&gt;给老板用的ai，
+又是fde啊。
+这个更适合创业人员，而且是那种啥啥都要考虑的老板。
+大企业和小企业考虑的不一样。
+各种贸易链的细节。
+fde:
+&lt;img alt=&#34;IMG_20261114_150548.jpg&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/IMG_20261114_150548.jpg&#34;&gt;
+3个人，两个月&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&#34;IMG_20261114_150857.jpg&#34; loading=&#34;lazy&#34; src=&#34;../../../assets/IMG_20261114_150857.jpg&#34;&gt;
+&lt;strong&gt;需求墙&lt;/strong&gt;：
+核心：做好需求管理和合同上的管控。（这让我想起了项目管理这门课期末考卷上的题……）
+需求丰盈不是好事，要用harness工程收敛。
+需求管理上会问题：没有需求，需求错误，什么都想要。
+&lt;strong&gt;工程墙&lt;/strong&gt;：
+人和AI怎么协作
+ai让技术平权，基础知识没有平权。
+&lt;strong&gt;人的墙&lt;/strong&gt;：
+业务部门为什么不配合。
+原因：负担，质量，岗位。
+不配合是不是态度问题，要拆清楚是哪一种。
+&lt;strong&gt;环境墙&lt;/strong&gt;：
+上线不止写代码。
+反正就是上线流程很多，很繁琐。
+每一步要向下深挖，沉淀成skill，多调研，与有经验的人交流。&lt;/p&gt;
+&lt;h2 id=&#34;ai如何帮助生产成药物&#34;&gt;ai如何帮助生产成药物&lt;/h2&gt;
+&lt;p&gt;这个听了个开头就走了。专业不是很对口啊，但是很有机化学（什么多肽啊），让我梦回高中啊。&lt;/p&gt;
+&lt;h1 id=&#34;跑去参加了linger项目的线下讨论&#34;&gt;跑去参加了Linger项目的线下讨论&lt;/h1&gt;
+&lt;p&gt;可能赶不上下午的大巴了，得自己回去。
+类似项目 grobot， musie（？）
+项目优势: 记忆文件工作流所有本地化，token免费，功能齐全。
+真正的personal agent，而不是有某家公司控制。
+其实关于知识管理的这个想法和orion奥集能有点像，都是完全本地化。
+项目进度：PC端开发基本完成，下一步手机端、硬件。
+他们公司新上产品 录音豆。
+然后就是项目展示，各个界面和功能。&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
