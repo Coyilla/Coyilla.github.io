@@ -4,7 +4,9 @@ title: Deepagents-in-action task5笔记
 date: 2026-12-01T19:16:18+08:00
 draft: false
 category: tech
-tags: []
+tags:
+  - 学习笔记
+  - DeepAgents
 slug: 2026_12_deepagents_in_action_task5
 ---
 # 课程链接：
